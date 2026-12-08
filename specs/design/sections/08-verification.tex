@@ -56,7 +56,7 @@ standard library's \code{net/http} had been published overnight, fixed by moving
 run failed the audit of the packages that ship, and which was reverted a minute later, the
 revert's run passing (2026-10-02); and the run that first type-checked the unit tests,
 whose audit caught a newly published advisory in \code{source-map-js}
-(GHSA-68fv-2mgg-jv7q), fixed by the next change (2026-10-06).  Since then, five more
+(GHSA-68fv-2mgg-jv7q), fixed by the next change (2026-10-06).  Since then, six more
 failed, one from a defect in \texttt{fsb}.  On 2026-10-14 the browser job hung until it
 was cancelled after 16 minutes: Chrome had not reported its DevTools endpoint in time,
 and the failed launch left it running, which kept the suite from exiting.  A failed
@@ -72,7 +72,11 @@ Markdown frame numbered its renders from 0, as the interface counts them before 
 render, and a resize before that render sent a report the interface took for it.  Only the
 tests' view of the frame was affected (before a render there is nothing to click); the
 frame now starts with no number, and a browser test resizes a fresh frame before any render
-to check it.  The distribution tests of
+to check it.  On 2026-12-07 the weekly audit reported GHSA-hrxw-jjj6-2g2j: with
+\code{SAFE\_FOR\_TEMPLATES}, a nested \code{form} let DOMPurify's output reassemble a
+template expression when parsed again.  \texttt{fsb} uses neither the option nor the tag,
+and no template engine reads the Markdown frame; DOMPurify 3.5.1 fixed it (1.0.14), and the
+failure was seen the next day.  The distribution tests of
 the table above are not part of it; they run locally, before a release.
 
 \subsection{What testing does not establish}

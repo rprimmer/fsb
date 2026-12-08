@@ -140,11 +140,14 @@ document; they are gathered here so a reader does not have to hunt for them.
   \item \textbf{A failed run is seen only if someone looks.}  Nothing but GitHub's own
         notice reports a failed run, and nothing stops a release after one.  The audit's
         failure of 2026-10-28 went unnoticed for 20 days, until the next push
-        (Section~\ref{sec:verification}).
+        (Section~\ref{sec:verification}); the weekly audit's failure of 2026-12-07 was
+        seen the next day.
   \item \textbf{The Linux distribution tests do not run in CI.}  \code{make linux}
         needs Docker and runs locally, before a release; it was run on every change of
-        2026-10-08, and last for 1.0.13 (2026-11-17), with \code{make linux-e2e}: every
-        stage passed, on Fedora 45 for the first time.  Its first runs that day failed one
+        2026-10-08, for 1.0.13 (2026-11-17), with \code{make linux-e2e}: every
+        stage passed, on Fedora 45 for the first time; and last for 1.0.14 (2026-12-08),
+        again with \code{make linux-e2e}: every stage passed, and the Chrome suite passed
+        53 against each of the four distributions.  Its first runs that day failed one
         check on all five distributions, ``\code{--version} names a clean commit'', because
         the tree being built held uncommitted files (spec edits, then a log written into
         it); the check is deliberate, and a clean tree passed.  An occasional failure of a full run was seen twice and not
@@ -167,7 +170,11 @@ document; they are gathered here so a reader does not have to hunt for them.
         of each run are in \code{e2e/artifacts/safari}.  1.0.7 to 1.0.10 were not run
         separately.  For 1.0.13, which changed only dependencies, Safari was not run;
         the Chrome suite was, on the Mac and against the four distributions
-        (Section~\ref{sec:environment}).
+        (Section~\ref{sec:environment}).  For 1.0.14 (2026-12-08): 50 passed on the Mac,
+        with 5 skipped (two need Linux, two need what \code{safaridriver} lacks, one is
+        opt-in); it was not run against the distributions, where the Chrome suite ran.  Its
+        first attempt reported no failure and tested nothing: Safari was already open, so
+        no session started and the suite skipped its only test.
   \item \textbf{An intermittent browser test, since explained.}  ``A Markdown file link
         opens that file inside fsb; a web link opens a new tab'' failed about one run in
         15 against Linux containers.  Diagnostics added to it showed the cause: the
@@ -180,7 +187,10 @@ document; they are gathered here so a reader does not have to hunt for them.
         Section~\ref{sec:history} and \code{specs/SECURITY.md} were done by an assistant
         with access to the source but none to the author's reasoning, not by a third
         party, and not by a professional security firm.  No penetration test by an
-        independent party was done; the owner decided against one.
+        independent party was done; the owner decided against one.  1.0.13 and 1.0.14
+        had no review of their own: they updated dependencies, and since the review of
+        1.0.11 no Go code has changed and the interface only in the two Markdown frame
+        fixes of 1.0.12 and 1.0.14.
   \item \textbf{Installing on another machine.}  The release is source only
         (\fq{DST-2}), so there is no signing, notarization or Gatekeeper behavior to test,
         but \code{go install} from the public repository has been tried only on the
